@@ -1,0 +1,27 @@
+:root {
+  color-scheme: dark;
+  --color-bg: #05080f;
+  --color-surface: rgba(18, 26, 40, 0.78);
+  --color-surface-deep: rgba(9, 14, 23, 0.82);
+  --color-text: #e9effa;
+  --color-text-soft: rgba(233, 239, 250, 0.72);
+  --color-muted: #8593ab;
+  --color-faint: #5a677e;
+  --color-cyan: #5fd8f2;
+  --color-cyan-strong: #8fe8fb;
+  --color-violet: #8a7bf7;
+  --color-success: #71dfa5;
+  --color-warning: #f1c66d;
+  --color-danger: #ff9caa;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-soft: rgba(255, 255, 255, 0.055);
+  --color-focus: rgba(143, 232, 251, 0.9);
+  --shadow-card: 0 40px 90px -40px rgba(0, 0, 0, 0.95);
+  --radius-control: 10px;
+  --radius-card: 18px;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-latin: "Space Grotesk", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --transition-fast: 180ms ease;
+  --transition-base: 240ms ease;
+  --content-width: 1080px;
+}

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080f">
+  <title>星座分析 · 星梦智能助手</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/pages/zodiac.css">
+  <script type="module" src="assets/js/zodiac.js"></script>
+</head>
+<body class="zodiac-body">
+  <a class="skip-link" href="#zodiac-content">跳到星座分析表单</a>
+
+  <div class="page-background" aria-hidden="true">
+    <span class="page-background__glow page-background__glow--cyan"></span>
+    <span class="page-background__glow page-background__glow--violet"></span>
+    <span class="page-background__grid"></span>
+    <span class="page-background__stars"></span>
+  </div>
+
+  <header class="app-header" id="app-header" hidden>
+    <a class="app-brand" href="/" aria-label="返回主页面">
+      <span class="app-brand__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 1.6l2.3 8.1 8.1 2.3-8.1 2.3-2.3 8.1-2.3-8.1-8.1-2.3 8.1-2.3L12 1.6z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="app-brand__name">星梦智能助手</span>
+    </a>
+
+    <div class="app-context" aria-label="当前页面">
+      <span class="app-context__slash" aria-hidden="true">/</span>
+      <span>星座分析</span>
+    </div>
+
+    <div class="user-menu" id="user-menu-root">
+      <button
+        class="user-menu__trigger"
+        id="user-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-controls="user-menu-panel"
+        disabled
+      >
+        <span class="user-menu__avatar" id="user-avatar" aria-hidden="true">星</span>
+        <span class="user-menu__username" id="user-name">账户</span>
+        <span class="user-menu__caret" aria-hidden="true"></span>
+      </button>
+
+      <div
+        class="user-menu__panel"
+        id="user-menu-panel"
+        role="menu"
+        aria-labelledby="user-menu-trigger"
+        hidden
+      >
+        <a class="user-menu__item" href="/history" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>历史记录</span>
+        </a>
+        <a class="user-menu__item" href="/privacy" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>隐私与数据</span>
+        </a>
+        <span class="user-menu__separator" aria-hidden="true"></span>
+        <button class="user-menu__item user-menu__item--quit" id="logout-button" type="button" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span data-logout-label>退出登录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="zodiac-shell" id="zodiac-content">
+    <section
+      class="app-state"
+      id="app-state"
+      aria-labelledby="app-state-title"
+      aria-live="polite"
+    >
+      <span class="app-state__spinner" aria-hidden="true"></span>
+      <h1 class="app-state__title" id="app-state-title">正在验证登录状态</h1>
+      <p class="app-state__message" id="app-state-message">请稍候，正在加载你的账户信息…</p>
+      <button class="app-state__retry" id="retry-button" type="button" hidden>重新加载</button>
+    </section>
+
+    <div class="zodiac-layout" id="zodiac-page" data-auth-content hidden>
+      <section class="zodiac-intro" aria-labelledby="page-title">
+        <p class="zodiac-intro__eyebrow">Zodiac · 01</p>
+        <h1 class="zodiac-intro__title" id="page-title">星座分析</h1>
+        <p class="zodiac-intro__description">
+          填写出生日期与关注点，系统先按固定日期区间推算星座，再由 AI 结合你的信息生成一份可读性强的分析报告。生成后自动保存，可在历史记录中回看。
+        </p>
+
+        <ul class="result-spec" aria-label="报告包含内容">
+          <li class="result-spec__item">
+            <span class="result-spec__dot" aria-hidden="true"></span>
+            <span>星座类型</span>
+            <span class="result-spec__note">按出生日期推算</span>
+          </li>
+          <li class="result-spec__item">
+            <span class="result-spec__dot" aria-hidden="true"></span>
+            <span>性格特点</span>
+          </li>
+          <li class="result-spec__item">
+            <span class="result-spec__dot" aria-hidden="true"></span>
+            <span>近期运势</span>
+            <span class="result-spec__note">未来一个月 · 事业 · 感情 · 健康</span>
+          </li>
+          <li class="result-spec__item">
+            <span class="result-spec__dot" aria-hidden="true"></span>
+            <span>幸运色与幸运数字</span>
+          </li>
+          <li class="result-spec__item">
+            <span class="result-spec__dot" aria-hidden="true"></span>
+            <span>建议与提醒</span>
+          </li>
+        </ul>
+
+        <p class="zodiac-intro__note">
+          出生日期不早于 1900-01-01，且需年满 18 周岁。星座类型只由出生日期决定，出生地点仅作为分析补充。
+        </p>
+      </section>
+
+      <form class="zodiac-form-card" id="zodiac-form" novalidate>
+        <div class="zodiac-form-card__head">
+          <span class="zodiac-form-card__title">填写出生信息</span>
+          <span class="zodiac-form-card__meta">All fields required</span>
+        </div>
+
+        <p class="generation-status" id="generation-status" role="status" aria-live="polite" hidden></p>
+        <p class="page-status" id="page-status" role="alert" aria-live="polite" hidden></p>
+
+        <fieldset class="zodiac-form__fieldset" id="zodiac-fieldset">
+          <div class="zodiac-form__grid">
+            <div class="field" data-field="birthDate">
+              <label class="field__label" for="zodiac-birth-date">
+                出生日期 <span class="field__required">必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="zodiac-birth-date"
+                name="birthDate"
+                type="date"
+                min="1900-01-01"
+                autocomplete="bday"
+                aria-describedby="zodiac-birth-date-hint zodiac-birth-date-error"
+                aria-invalid="false"
+                data-control
+              >
+              <p class="field__hint" id="zodiac-birth-date-hint">需为 18 周岁以上的公历出生日期</p>
+              <p class="field__error" id="zodiac-birth-date-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="birthPlace">
+              <label class="field__label" for="zodiac-birth-place">
+                出生地点 <span class="field__required">必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="zodiac-birth-place"
+                name="birthPlace"
+                type="text"
+                autocomplete="address-level2"
+                placeholder="如：河北 保定"
+                aria-describedby="zodiac-birth-place-hint zodiac-birth-place-error"
+                aria-invalid="false"
+                data-codepoint-max="30"
+                data-control
+              >
+              <p class="field__hint" id="zodiac-birth-place-hint">1–30 字</p>
+              <p class="field__error" id="zodiac-birth-place-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="gender">
+              <label class="field__label" for="zodiac-gender">
+                性别 <span class="field__required">必填</span>
+              </label>
+              <select
+                class="field__control"
+                id="zodiac-gender"
+                name="gender"
+                aria-describedby="zodiac-gender-error"
+                aria-invalid="false"
+                data-control
+              >
+                <option value="" selected disabled>请选择性别</option>
+                <option value="男">男</option>
+                <option value="女">女</option>
+              </select>
+              <p class="field__error" id="zodiac-gender-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="relationshipStatus">
+              <label class="field__label" for="zodiac-relationship">
+                情感状态 <span class="field__required">必填</span>
+              </label>
+              <select
+                class="field__control"
+                id="zodiac-relationship"
+                name="relationshipStatus"
+                aria-describedby="zodiac-relationship-error"
+                aria-invalid="false"
+                data-control
+              >
+                <option value="" selected disabled>请选择情感状态</option>
+                <option value="单身">单身</option>
+                <option value="恋爱">恋爱</option>
+                <option value="已婚">已婚</option>
+              </select>
+              <p class="field__error" id="zodiac-relationship-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="occupation">
+              <label class="field__label" for="zodiac-occupation">
+                职业身份 <span class="field__required">必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="zodiac-occupation"
+                name="occupation"
+                type="text"
+                autocomplete="organization-title"
+                placeholder="如：学生 / 产品经理"
+                aria-describedby="zodiac-occupation-hint zodiac-occupation-error"
+                aria-invalid="false"
+                data-codepoint-max="30"
+                data-control
+              >
+              <p class="field__hint" id="zodiac-occupation-hint">1–30 字</p>
+              <p class="field__error" id="zodiac-occupation-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="focus">
+              <label class="field__label" for="zodiac-focus">
+                测算关注点 <span class="field__required">必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="zodiac-focus"
+                name="focus"
+                type="text"
+                placeholder="如：性格、事业、情感"
+                aria-describedby="zodiac-focus-hint zodiac-focus-error"
+                aria-invalid="false"
+                data-codepoint-max="100"
+                data-control
+              >
+              <p class="field__hint" id="zodiac-focus-hint">1–100 字</p>
+              <p class="field__error" id="zodiac-focus-error" data-error hidden></p>
+            </div>
+
+            <div class="zodiac-form__actions">
+              <button class="button button--primary" id="generate-button" type="submit" data-submit>
+                <span class="button__spinner" aria-hidden="true" hidden></span>
+                <span class="button__label">开始分析</span>
+                <span class="button__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </main>
+
+  <footer class="zodiac-footer" data-auth-content hidden>
+    <p>内容由 AI 生成，仅供娱乐参考</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript-message">此页面需要启用 JavaScript 才能填写并提交星座分析。</p>
+  </noscript>
+</body>
+</html>

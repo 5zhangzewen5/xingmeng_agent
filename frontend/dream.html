@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080f">
+  <title>周公解梦 · 星梦智能助手</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/pages/dream.css">
+  <script type="module" src="assets/js/dream.js"></script>
+</head>
+<body class="dream-body">
+  <a class="skip-link" href="#dream-main">跳到周公解梦表单</a>
+
+  <div class="page-background" aria-hidden="true">
+    <span class="page-background__glow page-background__glow--cyan"></span>
+    <span class="page-background__glow page-background__glow--violet"></span>
+    <span class="page-background__grid"></span>
+    <span class="page-background__stars"></span>
+  </div>
+
+  <header class="app-header" id="app-header" hidden>
+    <a class="app-brand" href="/" aria-label="返回主页面">
+      <span class="app-brand__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 1.6l2.3 8.1 8.1 2.3-8.1 2.3-2.3 8.1-2.3-8.1-8.1-2.3 8.1-2.3L12 1.6z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="app-brand__name">星梦智能助手</span>
+    </a>
+
+    <div class="app-context" aria-label="当前页面">
+      <span class="app-context__slash" aria-hidden="true">/</span>
+      <span>周公解梦</span>
+    </div>
+
+    <div class="user-menu" id="user-menu-root">
+      <button
+        class="user-menu__trigger"
+        id="user-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-controls="user-menu-panel"
+        disabled
+      >
+        <span class="user-menu__avatar" id="user-avatar" aria-hidden="true">星</span>
+        <span class="user-menu__username" id="user-name">账户</span>
+        <span class="user-menu__caret" aria-hidden="true"></span>
+      </button>
+
+      <div
+        class="user-menu__panel"
+        id="user-menu-panel"
+        role="menu"
+        aria-labelledby="user-menu-trigger"
+        hidden
+      >
+        <a class="user-menu__item" href="/history" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>历史记录</span>
+        </a>
+        <a class="user-menu__item" href="/privacy" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>隐私与数据</span>
+        </a>
+        <span class="user-menu__separator" aria-hidden="true"></span>
+        <button class="user-menu__item user-menu__item--quit" id="logout-button" type="button" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span data-logout-label>退出登录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dream-shell" id="dream-main">
+    <section
+      class="app-state"
+      id="app-state"
+      aria-labelledby="app-state-title"
+      aria-live="polite"
+    >
+      <span class="app-state__spinner" aria-hidden="true"></span>
+      <h1 class="app-state__title" id="app-state-title">正在验证登录状态</h1>
+      <p class="app-state__message" id="app-state-message">请稍候，正在加载你的账户信息…</p>
+      <button class="app-state__retry" id="retry-button" type="button" hidden>重新加载</button>
+    </section>
+
+    <div class="dream-layout" id="dream-page" data-auth-content hidden>
+      <section class="dream-intro" aria-labelledby="page-title">
+        <p class="dream-intro__eyebrow">Dream · 02</p>
+        <h1 class="dream-intro__title" id="page-title">周公解梦</h1>
+        <p class="dream-intro__description">
+          把梦境写下来，补充一点近期状态。AI 会先理解梦里的情绪，再从事业、感情、健康三个角度给出温和的解读与可执行的建议。
+        </p>
+
+        <ul class="dream-spec" aria-label="解读包含内容">
+          <li class="dream-spec__item">
+            <span class="dream-spec__dot" aria-hidden="true"></span>
+            <span>梦境核心寓意</span>
+          </li>
+          <li class="dream-spec__item">
+            <span class="dream-spec__dot" aria-hidden="true"></span>
+            <span>多角度解读</span>
+            <span class="dream-spec__note">事业 · 感情 · 健康</span>
+          </li>
+          <li class="dream-spec__item">
+            <span class="dream-spec__dot" aria-hidden="true"></span>
+            <span>现实生活建议</span>
+            <span class="dream-spec__note">3–5 条</span>
+          </li>
+          <li class="dream-spec__item">
+            <span class="dream-spec__dot" aria-hidden="true"></span>
+            <span>整体评价</span>
+            <span class="dream-spec__note">好梦 · 普通 · 需要注意</span>
+          </li>
+          <li class="dream-spec__item">
+            <span class="dream-spec__dot" aria-hidden="true"></span>
+            <span>整体评价说明</span>
+            <span class="dream-spec__note">1–2 句解释</span>
+          </li>
+        </ul>
+
+        <p class="dream-intro__note">
+          不做医疗诊断与确定性预测，也不制造恐惧。若梦境涉及极端情绪，我们会先表达理解，再建议联系亲友或心理援助热线。
+        </p>
+      </section>
+
+      <form class="dream-form-card" id="dream-form" novalidate>
+        <div class="dream-form-card__head">
+          <span class="dream-form-card__title">描述你的梦境</span>
+          <span class="dream-form-card__meta">All fields required</span>
+        </div>
+
+        <p class="generation-status" id="generation-status" role="status" aria-live="polite" hidden></p>
+        <p class="page-status" id="page-status" role="alert" aria-live="polite" hidden></p>
+
+        <fieldset class="dream-form__fieldset" id="dream-fieldset">
+          <div class="dream-form__grid">
+            <div class="field dream-field--full" data-field="dreamContent">
+              <div class="field__label-row">
+                <label class="field__label" for="dream-content">
+                  梦境内容 <span class="field__required">必填</span>
+                </label>
+                <span class="dream-counter" id="dream-content-count" aria-live="polite">0 / 1000</span>
+              </div>
+              <textarea
+                class="field__control dream-textarea"
+                id="dream-content"
+                name="dreamContent"
+                rows="5"
+                placeholder="例如：我站在一片很浅的水里，水面上浮着很多纸船，远处有人喊我的名字……"
+                aria-describedby="dream-content-hint dream-content-error"
+                aria-invalid="false"
+                data-codepoint-max="1000"
+                data-control
+              ></textarea>
+              <p class="field__hint" id="dream-content-hint">去除首尾空格后需 10–1000 字，按 Unicode 码点计数</p>
+              <p class="field__error" id="dream-content-error" data-error hidden></p>
+            </div>
+
+            <fieldset class="dream-time dream-field--full" data-field="dreamTime">
+              <legend class="field__label" id="dream-time-label">
+                做梦时间 <span class="field__required">必填</span>
+              </legend>
+              <div
+                class="dream-time__options"
+                role="radiogroup"
+                aria-labelledby="dream-time-label"
+                aria-describedby="dream-time-error"
+              >
+                <label class="dream-time__option">
+                  <input class="dream-time__input" type="radio" name="dreamTime" value="last_night" data-control>
+                  <span class="dream-time__label">昨晚</span>
+                </label>
+                <label class="dream-time__option">
+                  <input class="dream-time__input" type="radio" name="dreamTime" value="two_three_days_ago" data-control>
+                  <span class="dream-time__label">2-3天前</span>
+                </label>
+                <label class="dream-time__option">
+                  <input class="dream-time__input" type="radio" name="dreamTime" value="within_week" data-control>
+                  <span class="dream-time__label">一周内</span>
+                </label>
+                <label class="dream-time__option">
+                  <input class="dream-time__input" type="radio" name="dreamTime" value="longer" data-control>
+                  <span class="dream-time__label">更久</span>
+                </label>
+              </div>
+              <p class="field__error" id="dream-time-error" data-error hidden></p>
+            </fieldset>
+
+            <div class="field dream-field--full dream-time-note" id="dream-time-note-field" data-field="dreamTimeNote">
+              <label class="field__label" for="dream-time-note">
+                时间补充说明 <span class="dream-time-note__required" hidden>必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="dream-time-note"
+                name="dreamTimeNote"
+                type="text"
+                placeholder="补充说明（选填，20 字以内）"
+                aria-describedby="dream-time-note-hint dream-time-note-error"
+                aria-invalid="false"
+                data-codepoint-max="20"
+                data-control
+              >
+              <p class="field__hint" id="dream-time-note-hint">选择“更久”时需补充 1–20 字</p>
+              <p class="field__error" id="dream-time-note-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="gender">
+              <label class="field__label" for="dream-gender">
+                性别 <span class="field__required">必填</span>
+              </label>
+              <select
+                class="field__control"
+                id="dream-gender"
+                name="gender"
+                aria-describedby="dream-gender-error"
+                aria-invalid="false"
+                data-control
+              >
+                <option value="" selected disabled>请选择性别</option>
+                <option value="男">男</option>
+                <option value="女">女</option>
+              </select>
+              <p class="field__error" id="dream-gender-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="ageRange">
+              <label class="field__label" for="dream-age-range">
+                年龄 <span class="field__required">必填</span>
+              </label>
+              <select
+                class="field__control"
+                id="dream-age-range"
+                name="ageRange"
+                aria-describedby="dream-age-range-error"
+                aria-invalid="false"
+                data-control
+              >
+                <option value="" selected disabled>请选择年龄段</option>
+                <option value="18-25">18-25</option>
+                <option value="26-35">26-35</option>
+                <option value="36-45">36-45</option>
+                <option value="46-55">46-55</option>
+                <option value="56+">56+</option>
+              </select>
+              <p class="field__error" id="dream-age-range-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="occupation">
+              <label class="field__label" for="dream-occupation">
+                职业 <span class="field__required">必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="dream-occupation"
+                name="occupation"
+                type="text"
+                autocomplete="organization-title"
+                placeholder="如：设计师"
+                aria-describedby="dream-occupation-hint dream-occupation-error"
+                aria-invalid="false"
+                data-codepoint-max="30"
+                data-control
+              >
+              <p class="field__hint" id="dream-occupation-hint">1–30 字</p>
+              <p class="field__error" id="dream-occupation-error" data-error hidden></p>
+            </div>
+
+            <div class="field" data-field="recentState">
+              <label class="field__label" for="dream-recent-state">
+                近期状态 <span class="field__required">必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="dream-recent-state"
+                name="recentState"
+                type="text"
+                placeholder="如：压力大、开心、焦虑"
+                aria-describedby="dream-recent-state-hint dream-recent-state-error"
+                aria-invalid="false"
+                data-codepoint-max="50"
+                data-control
+              >
+              <p class="field__hint" id="dream-recent-state-hint">1–50 字</p>
+              <p class="field__error" id="dream-recent-state-error" data-error hidden></p>
+            </div>
+
+            <div class="field dream-field--full" data-field="focus">
+              <label class="field__label" for="dream-focus">
+                解梦关注点 <span class="field__required">必填</span>
+              </label>
+              <input
+                class="field__control"
+                id="dream-focus"
+                name="focus"
+                type="text"
+                placeholder="如：事业、感情、健康"
+                aria-describedby="dream-focus-hint dream-focus-error"
+                aria-invalid="false"
+                data-codepoint-max="50"
+                data-control
+              >
+              <p class="field__hint" id="dream-focus-hint">1–50 字</p>
+              <p class="field__error" id="dream-focus-error" data-error hidden></p>
+            </div>
+
+            <div class="dream-form__actions">
+              <button class="button button--primary" id="generate-button" type="submit" data-submit>
+                <span class="button__spinner" aria-hidden="true" hidden></span>
+                <span class="button__label">开始解梦</span>
+                <span class="button__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </main>
+
+  <footer class="dream-footer" data-auth-content hidden>
+    <p>内容由 AI 生成，仅供娱乐与自我觉察参考</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript-message">此页面需要启用 JavaScript 才能填写并提交周公解梦。</p>
+  </noscript>
+</body>
+</html>

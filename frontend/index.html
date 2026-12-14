@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080f">
+  <title>星梦智能助手</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/pages/main.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body class="main-page">
+  <a class="skip-link" href="#main-content">跳到主页面内容</a>
+
+  <div class="page-background" aria-hidden="true">
+    <span class="page-background__glow page-background__glow--cyan"></span>
+    <span class="page-background__glow page-background__glow--violet"></span>
+    <span class="page-background__grid"></span>
+    <span class="page-background__stars"></span>
+  </div>
+
+  <header class="app-header" id="app-header" hidden>
+    <a class="app-brand" href="/" aria-label="返回主页面">
+      <span class="app-brand__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 1.6l2.3 8.1 8.1 2.3-8.1 2.3-2.3 8.1-2.3-8.1-8.1-2.3 8.1-2.3L12 1.6z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="app-brand__name">星梦智能助手</span>
+    </a>
+
+    <div class="user-menu" id="user-menu-root">
+      <button
+        class="user-menu__trigger"
+        id="user-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-controls="user-menu-panel"
+        disabled
+      >
+        <span class="user-menu__avatar" id="user-avatar" aria-hidden="true">星</span>
+        <span class="user-menu__username" id="user-name">账户</span>
+        <span class="user-menu__caret" aria-hidden="true"></span>
+      </button>
+
+      <div
+        class="user-menu__panel"
+        id="user-menu-panel"
+        role="menu"
+        aria-labelledby="user-menu-trigger"
+        hidden
+      >
+        <a class="user-menu__item" href="/history" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>历史记录</span>
+        </a>
+        <a class="user-menu__item" href="/privacy" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>隐私与数据</span>
+        </a>
+        <span class="user-menu__separator" aria-hidden="true"></span>
+        <button class="user-menu__item user-menu__item--quit" id="logout-button" type="button" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span data-logout-label>退出登录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell" id="main-content">
+    <section
+      class="app-state"
+      id="app-state"
+      aria-labelledby="app-state-title"
+      aria-live="polite"
+    >
+      <span class="app-state__spinner" aria-hidden="true"></span>
+      <h1 class="app-state__title" id="app-state-title">正在验证登录状态</h1>
+      <p class="app-state__message" id="app-state-message">请稍候，正在加载你的账户信息…</p>
+      <button class="app-state__retry" id="retry-button" type="button" hidden>重新加载</button>
+    </section>
+
+    <section class="main-hero" id="main-hero" aria-labelledby="main-title" data-auth-content hidden>
+      <span class="main-hero__orbit" aria-hidden="true"></span>
+      <p class="main-hero__eyebrow">AI Analysis · 星梦</p>
+      <h1 class="main-hero__title" id="main-title">星梦智能助手</h1>
+      <p class="main-hero__subtitle">选择一个方向，开始今天的探索</p>
+
+      <p class="page-status" id="page-status" role="status" aria-live="polite" hidden></p>
+
+      <nav class="feature-entries" aria-label="分析功能">
+        <a class="feature-entry" href="/zodiac">
+          <span class="feature-entry__index" aria-hidden="true">01</span>
+          <span class="feature-entry__body">
+            <span class="feature-entry__title">星座分析</span>
+            <span class="feature-entry__description">填写出生信息与关注点，生成个性化星象解读</span>
+          </span>
+          <span class="feature-entry__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="feature-entry" href="/dream">
+          <span class="feature-entry__index" aria-hidden="true">02</span>
+          <span class="feature-entry__body">
+            <span class="feature-entry__title">周公解梦</span>
+            <span class="feature-entry__description">描述梦境与近期状态，获得温和的多元解读</span>
+          </span>
+          <span class="feature-entry__arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="main-footer" id="main-footer" data-auth-content hidden>
+    <p>内容由 AI 生成，仅供娱乐参考</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript-message">此页面需要启用 JavaScript 才能验证登录状态。</p>
+  </noscript>
+</body>
+</html>

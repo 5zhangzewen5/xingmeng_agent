@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080f">
+  <title>分析详情 · 星梦智能助手</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/shell.css">
+  <link rel="stylesheet" href="/assets/css/pages/results.css">
+  <script type="module" src="/assets/js/results.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#result-content">跳到分析报告</a>
+
+  <div class="page-background" aria-hidden="true">
+    <span class="page-background__glow page-background__glow--cyan"></span>
+    <span class="page-background__glow page-background__glow--violet"></span>
+    <span class="page-background__grid"></span>
+    <span class="page-background__stars"></span>
+  </div>
+
+  <header class="app-header" id="app-header" hidden>
+    <a class="app-brand" href="/" aria-label="返回主页面">
+      <span class="app-brand__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 1.6l2.3 8.1 8.1 2.3-8.1 2.3-2.3 8.1-2.3-8.1-8.1-2.3 8.1-2.3L12 1.6z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="app-brand__name">星梦智能助手</span>
+    </a>
+
+    <div class="app-context" aria-label="当前页面">
+      <span class="app-context__slash" aria-hidden="true">/</span>
+      <span id="app-context-label">分析详情</span>
+    </div>
+
+    <div class="user-menu" id="user-menu-root">
+      <button
+        class="user-menu__trigger"
+        id="user-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-controls="user-menu-panel"
+        disabled
+      >
+        <span class="user-menu__avatar" id="user-avatar" aria-hidden="true">星</span>
+        <span class="user-menu__username" id="user-name">账户</span>
+        <span class="user-menu__caret" aria-hidden="true"></span>
+      </button>
+      <div class="user-menu__panel" id="user-menu-panel" role="menu" aria-labelledby="user-menu-trigger" hidden>
+        <a class="user-menu__item" href="/history" role="menuitem">历史记录</a>
+        <a class="user-menu__item" href="/privacy" role="menuitem">隐私与数据</a>
+        <span class="user-menu__separator" aria-hidden="true"></span>
+        <button class="user-menu__item user-menu__item--quit" id="logout-button" type="button" role="menuitem">
+          <span data-logout-label>退出登录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="result-shell" id="result-content">
+    <section class="app-state" id="app-state" aria-labelledby="app-state-title" aria-live="polite">
+      <span class="app-state__spinner" aria-hidden="true"></span>
+      <h1 class="app-state__title" id="app-state-title">正在加载分析详情</h1>
+      <p class="app-state__message" id="app-state-message">请稍候，正在读取你的分析记录…</p>
+      <button class="app-state__retry" id="retry-button" type="button" hidden>重新加载</button>
+    </section>
+
+    <article class="result-report" id="result-report" data-auth-content hidden>
+      <header class="result-report__header">
+        <p class="result-report__eyebrow" id="result-eyebrow">Analysis Record</p>
+        <h1 class="result-report__title" id="result-title">分析详情</h1>
+        <p class="result-report__subtitle" id="result-zodiac"></p>
+        <p class="result-report__meta" id="result-meta"></p>
+      </header>
+
+      <section class="result-card" aria-labelledby="input-title">
+        <h2 class="result-card__title" id="input-title">原始输入</h2>
+        <dl class="result-input-list" id="result-input-list"></dl>
+      </section>
+
+      <section class="result-card" id="constellation-personality-section" aria-labelledby="personality-title">
+        <h2 class="result-card__title" id="personality-title">性格特点</h2>
+        <p class="result-card__text" id="result-personality"></p>
+      </section>
+
+      <section
+        class="result-fortune"
+        id="constellation-fortune-section"
+        aria-labelledby="fortune-title"
+      >
+        <h2 class="result-section__title" id="fortune-title">未来一个月</h2>
+        <div class="result-fortune__grid">
+          <article class="result-fortune__item">
+            <h3>事业</h3>
+            <p id="result-career"></p>
+          </article>
+          <article class="result-fortune__item">
+            <h3>感情</h3>
+            <p id="result-love"></p>
+          </article>
+          <article class="result-fortune__item">
+            <h3>健康</h3>
+            <p id="result-health"></p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="result-lucky"
+        id="constellation-lucky-section"
+        aria-labelledby="lucky-title"
+      >
+        <div>
+          <p class="result-lucky__label">幸运色</p>
+          <p class="result-lucky__value" id="result-color"></p>
+        </div>
+        <div>
+          <p class="result-lucky__label">幸运数字</p>
+          <p class="result-lucky__value" id="result-number"></p>
+        </div>
+      </section>
+
+      <section
+        class="result-card"
+        id="constellation-advice-section"
+        aria-labelledby="advice-title"
+      >
+        <h2 class="result-card__title" id="advice-title">建议和提醒</h2>
+        <p class="result-card__text" id="result-advice"></p>
+      </section>
+
+      <section class="result-card" id="dream-overall-section" aria-labelledby="dream-overall-title" hidden>
+        <h2 class="result-card__title" id="dream-overall-title">
+          <span id="dream-overall-label"></span> · 整体解读
+        </h2>
+        <p class="result-card__text" id="dream-overall-summary"></p>
+      </section>
+
+      <section class="result-card" id="dream-core-section" aria-labelledby="dream-core-title" hidden>
+        <h2 class="result-card__title" id="dream-core-title">核心寓意</h2>
+        <p class="result-card__text" id="dream-core-meaning"></p>
+      </section>
+
+      <section
+        class="result-fortune"
+        id="dream-interpretations-section"
+        aria-labelledby="dream-interpretations-title"
+        hidden
+      >
+        <h2 class="result-section__title" id="dream-interpretations-title">分维度解读</h2>
+        <div class="result-fortune__grid">
+          <article class="result-fortune__item">
+            <h3>事业</h3>
+            <p id="dream-career"></p>
+          </article>
+          <article class="result-fortune__item">
+            <h3>感情</h3>
+            <p id="dream-love"></p>
+          </article>
+          <article class="result-fortune__item">
+            <h3>健康</h3>
+            <p id="dream-health"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="result-card" id="dream-advice-section" aria-labelledby="dream-advice-title" hidden>
+        <h2 class="result-card__title" id="dream-advice-title">行动建议</h2>
+        <ul class="result-advice-list" id="result-dream-advice"></ul>
+      </section>
+
+      <p class="result-report__disclaimer">内容由 AI 生成，仅供娱乐参考</p>
+      <nav class="result-actions" aria-label="报告导航">
+        <a class="button button--secondary" href="/">返回主页面</a>
+        <a class="button button--primary" href="/history">查看历史记录</a>
+      </nav>
+    </article>
+  </main>
+
+  <noscript>
+    <p class="noscript-message">此页面需要启用 JavaScript 才能加载分析报告。</p>
+  </noscript>
+</body>
+</html>
+

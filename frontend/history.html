@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05080f">
+  <title>历史记录 · 星梦智能助手</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/shell.css">
+  <link rel="stylesheet" href="assets/css/pages/history.css">
+  <script type="module" src="assets/js/history.js"></script>
+</head>
+<body class="history-body">
+  <a class="skip-link" href="#history-content">跳到历史记录列表</a>
+
+  <div class="page-background" aria-hidden="true">
+    <span class="page-background__glow page-background__glow--cyan"></span>
+    <span class="page-background__glow page-background__glow--violet"></span>
+    <span class="page-background__grid"></span>
+    <span class="page-background__stars"></span>
+  </div>
+
+  <header class="app-header" id="app-header" hidden>
+    <a class="app-brand" href="/" aria-label="返回主页面">
+      <span class="app-brand__glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 1.6l2.3 8.1 8.1 2.3-8.1 2.3-2.3 8.1-2.3-8.1-8.1-2.3 8.1-2.3L12 1.6z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="app-brand__name">星梦智能助手</span>
+    </a>
+
+    <div class="app-context" aria-label="当前页面">
+      <span class="app-context__slash" aria-hidden="true">/</span>
+      <span>历史记录</span>
+    </div>
+
+    <div class="user-menu" id="user-menu-root">
+      <button
+        class="user-menu__trigger"
+        id="user-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-controls="user-menu-panel"
+        disabled
+      >
+        <span class="user-menu__avatar" id="user-avatar" aria-hidden="true">星</span>
+        <span class="user-menu__username" id="user-name">账户</span>
+        <span class="user-menu__caret" aria-hidden="true"></span>
+      </button>
+
+      <div
+        class="user-menu__panel"
+        id="user-menu-panel"
+        role="menu"
+        aria-labelledby="user-menu-trigger"
+        hidden
+      >
+        <a class="user-menu__item" href="/history" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>历史记录</span>
+        </a>
+        <a class="user-menu__item" href="/privacy" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span>隐私与数据</span>
+        </a>
+        <span class="user-menu__separator" aria-hidden="true"></span>
+        <button class="user-menu__item user-menu__item--quit" id="logout-button" type="button" role="menuitem">
+          <span class="user-menu__dot" aria-hidden="true"></span>
+          <span data-logout-label>退出登录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="history-shell" id="history-main">
+    <section
+      class="app-state"
+      id="app-state"
+      aria-labelledby="app-state-title"
+      aria-live="polite"
+    >
+      <span class="app-state__spinner" aria-hidden="true"></span>
+      <h1 class="app-state__title" id="app-state-title">正在验证登录状态</h1>
+      <p class="app-state__message" id="app-state-message">请稍候，正在加载你的账户信息…</p>
+      <button class="app-state__retry" id="retry-button" type="button" hidden>重新加载</button>
+    </section>
+
+    <div class="history-page" id="history-page" data-auth-content hidden>
+      <section class="history-hero" aria-labelledby="history-title">
+        <div class="history-hero__intro">
+          <p class="history-hero__eyebrow">Archive · 03</p>
+          <h1 class="history-hero__title" id="history-title">历史记录</h1>
+          <p class="history-hero__description">
+            这里收藏着你曾探索过的星象与梦境。两类记录按创建时间排列，随时可以回到当时的问题与答案。
+          </p>
+        </div>
+
+        <aside class="history-retention" aria-label="历史记录保留说明">
+          <span class="history-retention__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 3.5h10M7 20.5h10M8 3.5v4.2c0 1.2.5 2.3 1.4 3.1l2.6 2.2-2.6 2.2A4.2 4.2 0 0 0 8 18.3v2.2M16 3.5v4.2c0 1.2-.5 2.3-1.4 3.1L12 13l2.6 2.2a4.2 4.2 0 0 1 1.4 3.1v2.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>
+            <strong class="history-retention__title">历史记录默认保留 1 年</strong>
+            <span class="history-retention__description">到期后由系统自动清理，不再出现在列表中。</span>
+          </span>
+        </aside>
+      </section>
+
+      <section class="history-panel" aria-labelledby="history-list-title">
+        <header class="history-panel__header">
+          <div>
+            <h2 class="history-panel__title" id="history-list-title">全部记录</h2>
+            <p class="history-panel__summary" id="history-summary-line">正在同步你的分析记录…</p>
+          </div>
+          <span class="history-panel__meta">Newest first</span>
+        </header>
+
+        <p class="visually-hidden" id="history-status" role="status" aria-live="polite"></p>
+
+        <div class="history-loading" id="history-loading" role="status" aria-live="polite">
+          <span class="visually-hidden">正在加载历史记录</span>
+          <div class="history-skeleton" aria-hidden="true">
+            <span class="history-skeleton__icon"></span>
+            <span class="history-skeleton__body">
+              <span class="history-skeleton__line history-skeleton__line--short"></span>
+              <span class="history-skeleton__line"></span>
+              <span class="history-skeleton__line history-skeleton__line--meta"></span>
+            </span>
+          </div>
+          <div class="history-skeleton" aria-hidden="true">
+            <span class="history-skeleton__icon"></span>
+            <span class="history-skeleton__body">
+              <span class="history-skeleton__line history-skeleton__line--short"></span>
+              <span class="history-skeleton__line"></span>
+              <span class="history-skeleton__line history-skeleton__line--meta"></span>
+            </span>
+          </div>
+          <div class="history-skeleton" aria-hidden="true">
+            <span class="history-skeleton__icon"></span>
+            <span class="history-skeleton__body">
+              <span class="history-skeleton__line history-skeleton__line--short"></span>
+              <span class="history-skeleton__line"></span>
+              <span class="history-skeleton__line history-skeleton__line--meta"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="history-state history-state--error" id="history-error" role="alert" hidden>
+          <span class="history-state__icon history-state__icon--error" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v4.5M12 16h.01M10.3 3.6 2.9 17a1.7 1.7 0 0 0 1.5 2.5h15.2a1.7 1.7 0 0 0 1.5-2.5L13.7 3.6a1.9 1.9 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3 class="history-state__title">加载失败，请稍后重试</h3>
+          <p class="history-state__message" id="history-error-message">暂时无法读取历史记录。</p>
+          <button class="history-button" id="history-retry-button" type="button">重新加载</button>
+        </div>
+
+        <div class="history-state history-state--empty" id="history-empty" hidden>
+          <span class="history-state__icon history-state__icon--empty" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 4.5h10.8L19 7.7v11.8H5V4.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M15.5 4.8V8h3.1M8.2 11.4h7.6M8.2 14.5h5.2M9 18.2l-2 2.3M9 18.2l2 2.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h3 class="history-state__title">暂无历史记录</h3>
+          <p class="history-state__message">完成一次星座分析或周公解梦后，记录会出现在这里。</p>
+          <div class="history-state__actions">
+            <a class="history-button" href="/zodiac">开始星座分析</a>
+            <a class="history-button history-button--secondary" href="/dream">开始周公解梦</a>
+          </div>
+        </div>
+
+        <div class="history-content" id="history-content" hidden>
+          <ol class="history-list" id="history-list" aria-label="历史分析记录"></ol>
+
+          <footer class="history-pagination" id="history-pagination">
+            <p class="history-pagination__error" id="history-pagination-error" role="alert" hidden></p>
+            <p class="history-pagination__progress" id="history-progress"></p>
+            <button class="history-load-more" id="history-load-more" type="button">
+              <span class="history-load-more__spinner" aria-hidden="true" hidden></span>
+              <span class="history-load-more__label">加载更多</span>
+              <span class="history-load-more__arrow" aria-hidden="true">↓</span>
+            </button>
+            <p class="history-pagination__end" id="history-end" hidden>没有更多记录了</p>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="history-footer" data-auth-content hidden>
+    <p>分析记录仅对你本人可见 · 内容由 AI 生成，仅供娱乐与自我觉察参考</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript-message">此页面需要启用 JavaScript 才能查看历史记录。</p>
+  </noscript>
+
+  <template id="history-item-template">
+    <li class="history-item">
+      <a class="history-item__link">
+        <span class="history-item__icon" aria-hidden="true">
+          <svg class="history-item__icon-constellation" viewBox="0 0 24 24" fill="none">
+            <path d="m12 2.2 2.4 7.4 7.4 2.4-7.4 2.4-2.4 7.4-2.4-7.4L2.2 12l7.4-2.4L12 2.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="1.35" fill="currentColor"/>
+          </svg>
+          <svg class="history-item__icon-dream" viewBox="0 0 24 24" fill="none">
+            <path d="M17.8 15.8A7.2 7.2 0 0 1 8.2 6.2a7.25 7.25 0 1 0 9.6 9.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M16.2 3.2v2.4M15 4.4h2.4M20.2 8.1v1.8M19.3 9h1.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <span class="history-item__body">
+          <span class="history-item__topline">
+            <span class="history-item__type"></span>
+            <span class="history-item__ref"></span>
+          </span>
+          <span class="history-item__summary"></span>
+          <span class="history-item__meta">
+            <time class="history-item__time"></time>
+            <span class="history-item__retention">保留 1 年</span>
+          </span>
+        </span>
+
+        <span class="history-item__arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  </template>
+</body>
+</html>

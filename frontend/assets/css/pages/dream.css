@@ -1,0 +1,420 @@
+.dream-body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.app-context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-faint);
+  font-size: 12.5px;
+}
+
+.app-context__slash {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.dream-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 48px 30px;
+}
+
+.dream-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(600px, 700px);
+  gap: clamp(46px, 6vw, 88px);
+  align-items: center;
+  width: min(1280px, 100%);
+  margin: 0 auto;
+}
+
+.dream-intro {
+  min-width: 0;
+}
+
+.dream-intro__eyebrow {
+  margin: 0 0 14px;
+  color: rgba(95, 216, 242, 0.7);
+  font-family: var(--font-latin);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.dream-intro__title {
+  margin: 0 0 18px;
+  font-size: clamp(38px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+
+.dream-intro__description {
+  max-width: 430px;
+  margin: 0 0 28px;
+  color: var(--color-muted);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  line-height: 2;
+}
+
+.dream-spec {
+  max-width: 430px;
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--color-line-soft);
+  list-style: none;
+}
+
+.dream-spec__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-line-soft);
+  color: rgba(233, 239, 250, 0.72);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+
+.dream-spec__dot {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: rgba(95, 216, 242, 0.7);
+  box-shadow: 0 0 8px rgba(95, 216, 242, 0.6);
+}
+
+.dream-spec__note {
+  margin-left: 2px;
+  color: var(--color-faint);
+  font-size: 11.5px;
+}
+
+.dream-intro__note {
+  max-width: 420px;
+  margin: 0;
+  color: rgba(134, 147, 171, 0.72);
+  font-size: 11.5px;
+  line-height: 1.85;
+}
+
+.dream-form-card {
+  position: relative;
+  min-width: 0;
+  padding: 28px 32px 30px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgba(18, 26, 40, 0.78), rgba(9, 14, 23, 0.74));
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.dream-form-card::before,
+.dream-form-card::after {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border-style: solid;
+  border-color: rgba(95, 216, 242, 0.42);
+  border-width: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.dream-form-card::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  border-top-left-radius: var(--radius-card);
+}
+
+.dream-form-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  border-bottom-right-radius: var(--radius-card);
+}
+
+.dream-form-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dream-form-card__title {
+  color: rgba(233, 239, 250, 0.88);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.dream-form-card__meta {
+  color: rgba(134, 147, 171, 0.65);
+  font-family: var(--font-latin);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.generation-status {
+  margin: 0 0 17px;
+  padding: 10px 13px;
+  border: 1px solid rgba(95, 216, 242, 0.25);
+  border-radius: 9px;
+  background: rgba(95, 216, 242, 0.07);
+  color: #d2f5fc;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.generation-status.is-error {
+  border-color: rgba(255, 156, 170, 0.3);
+  background: rgba(255, 156, 170, 0.08);
+  color: #ffd3d9;
+}
+
+.dream-form__fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dream-form__fieldset:disabled {
+  opacity: 0.84;
+}
+
+.dream-form__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 18px;
+}
+
+.dream-field--full,
+.dream-form__actions {
+  grid-column: 1 / -1;
+}
+
+.field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dream-counter {
+  color: rgba(134, 147, 171, 0.68);
+  font-family: var(--font-latin);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+}
+
+.dream-textarea {
+  min-height: 112px;
+  resize: vertical;
+  line-height: 1.75;
+}
+
+.dream-time {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.dream-time > .field__label {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.dream-time__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.dream-time__option {
+  position: relative;
+  cursor: pointer;
+}
+
+.dream-time__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dream-time__label {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  background: rgba(5, 10, 18, 0.62);
+  color: rgba(233, 239, 250, 0.7);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-base);
+}
+
+.dream-time__option:hover .dream-time__label {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.dream-time__input:focus-visible + .dream-time__label {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.dream-time__input:checked + .dream-time__label {
+  border-color: rgba(95, 216, 242, 0.5);
+  background: rgba(95, 216, 242, 0.1);
+  box-shadow: 0 0 24px -10px rgba(95, 216, 242, 0.8);
+  color: #dff6ff;
+}
+
+.dream-time.is-invalid .dream-time__label {
+  border-color: rgba(255, 156, 170, 0.48);
+}
+
+.dream-time .field__error {
+  margin-top: 7px;
+}
+
+.dream-time-note {
+  padding-top: 1px;
+}
+
+.dream-time-note__required {
+  color: rgba(95, 216, 242, 0.78);
+  font-size: 10px;
+}
+
+.dream-time-note.is-required .field__control {
+  border-color: rgba(95, 216, 242, 0.28);
+}
+
+.dream-form__grid .field__control {
+  min-height: 44px;
+}
+
+select.field__control {
+  padding-right: 36px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%238593ab' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+select.field__control:invalid {
+  color: rgba(134, 147, 171, 0.58);
+}
+
+.dream-form__actions {
+  margin-top: 2px;
+}
+
+.dream-form__actions .button--primary {
+  min-height: 48px;
+}
+
+.dream-footer {
+  position: relative;
+  z-index: 1;
+  padding: 0 20px max(18px, env(safe-area-inset-bottom));
+  color: rgba(134, 147, 171, 0.54);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.dream-footer p {
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .dream-shell {
+    padding-top: 28px;
+  }
+
+  .dream-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    width: min(760px, 100%);
+  }
+
+  .dream-intro__description,
+  .dream-spec,
+  .dream-intro__note {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-context {
+    display: none;
+  }
+
+  .dream-shell {
+    padding: 24px 18px 32px;
+  }
+
+  .dream-intro__title {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+
+  .dream-intro__description {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .dream-form-card {
+    padding: 26px 20px;
+    border-radius: 16px;
+  }
+
+  .dream-form-card__meta {
+    display: none;
+  }
+
+  .dream-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .dream-shell {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .dream-form-card {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
